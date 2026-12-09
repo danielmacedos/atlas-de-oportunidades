@@ -1,0 +1,90 @@
+name: Deploy Atlas produção
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Testar e compilar
+        run: |
+          pip install -r integra/requirements.txt
+          python -m unittest discover -s tests -p '*_test.py' -v
+          python -m epct.snapshot | diff - epct/snapshot.json
+          npm run build
+
+      - name: Configurar Worker
+        env:
+          D1_DATABASE_NAME: ${{ secrets.D1_DATABASE_NAME }}
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+          INTEGRA_API_ORIGIN: ${{ secrets.INTEGRA_API_ORIGIN }}
+        run: python scripts/configure_worker.py
+
+      - name: Migrar D1 e publicar Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SERVICE_TOKEN: ${{ secrets.SERVICE_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${SERVICE_TOKEN:?Configure SERVICE_TOKEN no ambiente production}"
+          : "${CLOUDFLARE_API_TOKEN:?Configure CLOUDFLARE_API_TOKEN}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Configure CLOUDFLARE_ACCOUNT_ID}"
+          secret_file="$(mktemp)"
+          trap 'rm -f "$secret_file"' EXIT
+          chmod 600 "$secret_file"
+          python -c 'import json,os,sys; json.dump({"SERVICE_TOKEN":os.environ["SERVICE_TOKEN"]},sys.stdout)' >"$secret_file"
+          if compgen -G 'drizzle/*.sql' >/dev/null; then
+            npx --yes wrangler@4.171.1 d1 migrations apply DB --remote --config wrangler.production.toml
+          fi
+          npx --yes wrangler@4.171.1 deploy --config wrangler.production.toml --secrets-file "$secret_file"
+
+      - name: Acionar deploy do Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          python - <<'PYCODE'
+          import os
+          from urllib.error import URLError
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+
+          hook = os.getenv("RENDER_DEPLOY_HOOK_URL", "")
+          if hook:
+              parsed = urlsplit(hook)
+              if parsed.scheme != "https" or parsed.netloc != "api.render.com" or not parsed.path.startswith("/deploy/") or parsed.fragment:
+                  raise SystemExit("URL do Deploy Hook inválida")
+              try:
+                  with urlopen(Request(hook, method="POST"), timeout=30) as response:
+                      if not 200 <= response.status < 300:
+                          raise SystemExit("O Render recusou o disparo")
+              except (URLError, ValueError):
+                  raise SystemExit("O Render recusou o disparo") from None
+          PYCODE
+
+      - name: Smoke no domínio de produção
+        env:
+          SERVICE_TOKEN: ${{ secrets.SERVICE_TOKEN }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: scripts/smoke_prod.sh
