@@ -1,0 +1,303 @@
+[
+  [
+    "26402",
+    "IFAL",
+    "Instituto Federal de Alagoas",
+    "AL",
+    "IF"
+  ],
+  [
+    "26403",
+    "IFAM",
+    "Instituto Federal do Amazonas",
+    "AM",
+    "IF"
+  ],
+  [
+    "26404",
+    "IFBAIANO",
+    "Instituto Federal Baiano",
+    "BA",
+    "IF"
+  ],
+  [
+    "26405",
+    "IFCE",
+    "Instituto Federal do Ceará",
+    "CE",
+    "IF"
+  ],
+  [
+    "26406",
+    "IFES",
+    "Instituto Federal do Espírito Santo",
+    "ES",
+    "IF"
+  ],
+  [
+    "26407",
+    "IFGOIANO",
+    "Instituto Federal Goiano",
+    "GO",
+    "IF"
+  ],
+  [
+    "26408",
+    "IFMA",
+    "Instituto Federal do Maranhão",
+    "MA",
+    "IF"
+  ],
+  [
+    "26409",
+    "IFMG",
+    "Instituto Federal de Minas Gerais",
+    "MG",
+    "IF"
+  ],
+  [
+    "26410",
+    "IFNMG",
+    "Instituto Federal do Norte de Minas Gerais",
+    "MG",
+    "IF"
+  ],
+  [
+    "26411",
+    "IFSUDESTEMG",
+    "Instituto Federal do Sudeste de Minas Gerais",
+    "MG",
+    "IF"
+  ],
+  [
+    "26412",
+    "IFSULDEMINAS",
+    "Instituto Federal do Sul de Minas Gerais",
+    "MG",
+    "IF"
+  ],
+  [
+    "26413",
+    "IFTM",
+    "Instituto Federal do Triângulo Mineiro",
+    "MG",
+    "IF"
+  ],
+  [
+    "26414",
+    "IFMT",
+    "Instituto Federal do Mato Grosso",
+    "MT",
+    "IF"
+  ],
+  [
+    "26415",
+    "IFMS",
+    "Instituto Federal do Mato Grosso do Sul",
+    "MS",
+    "IF"
+  ],
+  [
+    "26416",
+    "IFPA",
+    "Instituto Federal do Pará",
+    "PA",
+    "IF"
+  ],
+  [
+    "26417",
+    "IFPB",
+    "Instituto Federal da Paraíba",
+    "PB",
+    "IF"
+  ],
+  [
+    "26418",
+    "IFPE",
+    "Instituto Federal de Pernambuco",
+    "PE",
+    "IF"
+  ],
+  [
+    "26419",
+    "IFRS",
+    "Instituto Federal do Rio Grande do Sul",
+    "RS",
+    "IF"
+  ],
+  [
+    "26420",
+    "IFFar",
+    "Instituto Federal Farroupilha",
+    "RS",
+    "IF"
+  ],
+  [
+    "26421",
+    "IFRO",
+    "Instituto Federal de Rondônia",
+    "RO",
+    "IF"
+  ],
+  [
+    "26422",
+    "IFC",
+    "Instituto Federal Catarinense",
+    "SC",
+    "IF"
+  ],
+  [
+    "26423",
+    "IFS",
+    "Instituto Federal de Sergipe",
+    "SE",
+    "IF"
+  ],
+  [
+    "26424",
+    "IFTO",
+    "Instituto Federal do Tocantins",
+    "TO",
+    "IF"
+  ],
+  [
+    "26425",
+    "IFAC",
+    "Instituto Federal do Acre",
+    "AC",
+    "IF"
+  ],
+  [
+    "26426",
+    "IFAP",
+    "Instituto Federal do Amapá",
+    "AP",
+    "IF"
+  ],
+  [
+    "26427",
+    "IFBA",
+    "Instituto Federal da Bahia",
+    "BA",
+    "IF"
+  ],
+  [
+    "26428",
+    "IFB",
+    "Instituto Federal de Brasília",
+    "DF",
+    "IF"
+  ],
+  [
+    "26429",
+    "IFG",
+    "Instituto Federal de Goiás",
+    "GO",
+    "IF"
+  ],
+  [
+    "26430",
+    "IFSERTAOPE",
+    "Instituto Federal do Sertão Pernambucano",
+    "PE",
+    "IF"
+  ],
+  [
+    "26431",
+    "IFPI",
+    "Instituto Federal do Piauí",
+    "PI",
+    "IF"
+  ],
+  [
+    "26432",
+    "IFPR",
+    "Instituto Federal do Paraná",
+    "PR",
+    "IF"
+  ],
+  [
+    "26433",
+    "IFRJ",
+    "Instituto Federal do Rio de Janeiro",
+    "RJ",
+    "IF"
+  ],
+  [
+    "26434",
+    "IFF",
+    "Instituto Federal Fluminense",
+    "RJ",
+    "IF"
+  ],
+  [
+    "26435",
+    "IFRN",
+    "Instituto Federal do Rio Grande do Norte",
+    "RN",
+    "IF"
+  ],
+  [
+    "26436",
+    "IFSUL",
+    "Instituto Federal Sul-rio-grandense",
+    "RS",
+    "IF"
+  ],
+  [
+    "26437",
+    "IFRR",
+    "Instituto Federal de Roraima",
+    "RR",
+    "IF"
+  ],
+  [
+    "26438",
+    "IFSC",
+    "Instituto Federal de Santa Catarina",
+    "SC",
+    "IF"
+  ],
+  [
+    "26439",
+    "IFSP",
+    "Instituto Federal de São Paulo",
+    "SP",
+    "IF"
+  ],
+  [
+    "26256",
+    "CEFET/RJ",
+    "Centro Federal de Educação Tecnológica Celso Suckow da Fonseca",
+    "RJ",
+    "CEFET"
+  ],
+  [
+    "26257",
+    "CEFET-MG",
+    "Centro Federal de Educação Tecnológica de Minas Gerais",
+    "MG",
+    "CEFET"
+  ],
+  [
+    "26201",
+    "CPII",
+    "Colégio Pedro II",
+    "RJ",
+    "CPII"
+  ],
+  [
+    "26458",
+    "IFSPB",
+    "Instituto Federal do Sertão Paraibano",
+    "PB",
+    "IF"
+  ],
+  [
+    "26240",
+    "UFPB",
+    "Universidade Federal da Paraíba",
+    "PB",
+    "Universidade federal"
+  ]
+]

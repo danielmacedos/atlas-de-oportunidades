@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!integra/
+!integra/**
+!epct/
+!epct/**
+!scripts/
+!scripts/start_api.sh
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
