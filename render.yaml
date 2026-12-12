@@ -2,6 +2,7 @@ services:
   - type: web
     name: atlas-ihp-api
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/v1/health
@@ -18,4 +19,5 @@ services:
 
 databases:
   - name: atlas-ihp-postgres
+    plan: free
     postgresMajorVersion: "17"
